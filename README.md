@@ -1,63 +1,73 @@
-# 🎬 Gerenciador de Catálogos da Netflix com Azure Functions & Banco de Dados
+# Azure Serverless Netflix Catalog Manager 🎬☁️
 
 ![Azure Functions](https://img.shields.io/badge/Azure_Functions-0062AD?style=for-the-badge&logo=azure-functions&logoColor=white)
-![Azure Cosmos DB](https://img.shields.io/badge/Azure_Cosmos_DB-444444?style=for-the-badge&logo=azure-cosmos-db&logoColor=white)
+![Azure Cosmos DB](https://img.shields.io/badge/Azure_Cosmos_DB-444791?style=for-the-badge&logo=azure-cosmos-db&logoColor=white)
 ![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
+![MIT License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
 
-## 📋 Sobre o Projeto
+---
 
-Este projeto foi desenvolvido como parte do bootcamp da **DIO (Digital Innovation One)** com foco na certificação **Microsoft AZ-204**. 
+## 🚀 Overview
 
-O objetivo foi transformar um frontend estático (Clone da Netflix) em uma aplicação **Full Stack Serverless**, construindo uma API robusta e escalável na nuvem para gerenciar o catálogo de filmes.
+A high-performance, **Full-Stack Serverless** application that transforms a static Netflix clone into a dynamic cloud-hosted catalog system. Developed as part of the **Microsoft AZ-204** certification journey at DIO, this project demonstrates proficiency in cloud architecture, database management, and full-stack integration.
 
-## 🚀 Diferenciais & Personalizações
+> **Note:** I went beyond the course scope by refactoring the frontend to consume a real-time API hosted on Microsoft Azure instead of using static data.
 
-Embora o escopo original do bootcamp focasse na infraestrutura Backend (Azure Functions), tomei a iniciativa de ir além e implementar uma interface visual completa para consumir a API.
+---
 
-* **Integração Front-End + Back-End:** Uni o conhecimento de HTML/CSS (adquirido em cursos da Alura) com a arquitetura Serverless da DIO.
-* **Consumo de API Real:** O frontend não usa dados estáticos; ele consome o JSON dinâmico vindo diretamente do Azure Cosmos DB via JavaScript (`fetch`).
-* **Adaptação de Código:** Refatorei o projeto original para suportar as imagens e links providos pela minha API na nuvem.
+## 🛠️ Architecture & Tech Stack
 
-## 🚀 Arquitetura & Tecnologias
+This project leverages a modern **Cloud-Native** architecture:
 
-O projeto utiliza uma arquitetura **Serverless** moderna hospedada no Microsoft Azure:
+* **Backend:** Azure Functions (.NET 8 Isolated) handling CRUD operations and business logic.
+* **Database:** Azure Cosmos DB (NoSQL) for high-availability movie metadata storage.
+* **Storage:** Azure Storage Accounts for managing media files and assets.
+* **Frontend:** HTML5, CSS3, and JavaScript (ES6) using the `fetch` API for dynamic data binding.
+* **Development Tools:** Azurite (local storage emulation), Azure Functions Core Tools, .NET SDK 8.0.
 
-* **Azure Functions (.NET 8 Isolated):** Responsável pela lógica de negócios e APIs (CRUD).
-* **Azure Cosmos DB (NoSQL):** Banco de dados distribuído para armazenamento dos metadados dos filmes.
-* **Azure Storage Account:** Armazenamento de arquivos e mídias.
-* **Frontend:** Interface HTML5/CSS3 consumindo a API via JavaScript.
+---
 
-## ⚙️ Funcionalidades Implementadas
+## ✨ Key Features & Endpoints
 
-A API possui os seguintes endpoints funcionais:
+- [x] **Dynamic Catalog:** Frontend consumes a dynamic JSON feed directly from Cosmos DB.
+- [x] **`fnPostDatabase`**: API endpoint to register new movies and metadata.
+- [x] **`fnGetAllMovies`**: High-performance retrieval of the entire catalog.
+- [x] **`fnGetMovieDetail`**: Filtering logic to fetch specific movie data by ID.
+- [x] **Media Upload**: Integrated function for secure file uploads to Azure Blob Storage.
 
-1.  **Salvar Arquivos**: Função para upload e armazenamento de mídias no Azure Storage.
-2.  **Salvar no Banco (POST)**: Registra novos filmes e metadados no Cosmos DB.
-3.  **Listar Catálogo (GET All)**: Retorna todos os filmes cadastrados para preencher a interface.
-4.  **Filtrar Registros (GET Detail)**: Busca detalhes de um filme específico pelo ID.
+---
 
-## 🛡️ Segurança e Configurações
+## 🛡️ Security & Best Practices
 
-Como parte das boas práticas de desenvolvimento seguro (Cybersecurity):
-* As chaves de acesso são gerenciadas via variáveis de ambiente (`local.settings.json`).
-* Configuração de **CORS** para permitir a comunicação segura com o Frontend.
-* Validação de dados de entrada via Modelagem de Classes (C#).
+As a **Cybersecurity student**, I implemented several security layers:
+* **Credential Management:** No hardcoded keys; all connection strings are managed via Environment Variables (`local.settings.json`).
+* **CORS Configuration:** Strictly defined Cross-Origin Resource Sharing to allow only authorized frontend communication.
+* **Data Validation:** Strong-typed class modeling in C# to ensure data integrity and prevent malformed inputs.
 
-## 🛠️ Como Rodar Localmente
+---
 
-### Pré-requisitos
-* .NET SDK 8.0
-* Azure Functions Core Tools
-* Azure Cosmos DB Emulator (ou conta Azure ativa)
+## 🔧 Installation & Local Setup
 
-### Passos
-1.  Clone o repositório.
-2.  Configure o arquivo `local.settings.json` com sua Connection String do Cosmos DB.
-3.  Inicie o backend:
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/GitShiryu/ProjetoNetflix.git](https://github.com/GitShiryu/ProjetoNetflix.git)
+    ```
+2.  **Configure Local Settings:**
+    Update `local.settings.json` with your **Azure Cosmos DB** connection string.
+3.  **Run the Backend:**
     ```bash
     func start
     ```
-4.  Abra o arquivo `index.html` no navegador para visualizar a integração.
+4.  **Launch the Frontend:**
+    Open `index.html` in your browser.
 
 ---
-Desenvolvido por **Rômulo** durante a jornada de estudos para a certificação AZ-204 e Análise e Desenvolvimento de Sistemas.
+
+## 🎓 About the Author
+
+Developed by **Rômulo** as part of his **Analysis and Systems Development** degree and studies for the **Microsoft AZ-204 (Azure Developer Associate)** certification. This project represents the intersection of Cloud Computing, Development, and Security.
+
+---
+**Status:** 🚀 Active Development / Portfolio Piece.
